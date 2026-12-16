@@ -1,0 +1,27 @@
+# Dépendances
+node_modules/
+
+# Build de production
+dist/
+dist-ssr/
+
+# Variables d'environnement et secrets locaux
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Journaux
+logs/
+*.log
+npm-debug.log*
+*.local
+
+# Fichiers éditeur / système
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
