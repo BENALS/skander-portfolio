@@ -26,7 +26,7 @@ Prérequis : **Node.js 18+** et **npm**.
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/skanderbensalah/skander-portfolio.git
+git clone https://github.com/BENALS/skander-portfolio.git
 cd skander-portfolio
 
 # 2. Installer les dépendances
