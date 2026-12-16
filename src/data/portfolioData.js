@@ -16,8 +16,8 @@ export const contactInfo = {
   location: 'Hammam-Lif, Tunisie',
   linkedinUrl: 'https://www.linkedin.com/in/skanderbensalah',
   linkedinHandle: 'linkedin.com/in/skanderbensalah',
-  githubUrl: 'https://github.com/skanderbensalah',
-  githubHandle: 'github.com/skanderbensalah',
+  githubUrl: 'https://github.com/BENALS',
+  githubHandle: 'github.com/BENALS',
 };
 
 export const navigationLinks = [
