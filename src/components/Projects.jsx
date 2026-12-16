@@ -5,7 +5,6 @@ import {
   ChevronRight,
   ExternalLink,
   Github,
-  Image as ImageIcon,
   Maximize2,
   X,
 } from 'lucide-react';
@@ -17,29 +16,7 @@ function ProjectScreenshotArea({ project, onOpenLightbox }) {
   const screenshots = project.screenshots || [];
 
   if (screenshots.length === 0) {
-    return (
-      <div className="project-media project-media--placeholder">
-        <div className="project-media__browser-bar" aria-hidden="true">
-          <span className="browser-dot" />
-          <span className="browser-dot" />
-          <span className="browser-dot" />
-          <span className="browser-label">Aperçu visuel du projet</span>
-        </div>
-
-        <div className="project-media__placeholder-body">
-          <div className="project-media__placeholder-icon" aria-hidden="true">
-            <ImageIcon size={28} />
-          </div>
-          <p className="project-media__placeholder-title">
-            {project.screenshotPlaceholderLabel}
-          </p>
-          <p className="project-media__placeholder-hint">
-            Ajoutez vos captures dans <code>public/screenshots/</code> puis renseignez-les dans{' '}
-            <code>src/data/portfolioData.js</code>.
-          </p>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   const current = screenshots[activeIndex] || screenshots[0];
@@ -146,6 +123,10 @@ export default function Projects() {
           {projectsData.items.map((project, index) => {
             const hasGithub = Boolean(project.githubUrl && project.githubUrl.trim());
             const hasTech = Boolean(project.technologies && project.technologies.length > 0);
+            const hasScreenshots = Boolean(
+              project.screenshots && project.screenshots.length > 0
+            );
+
             return (
               <article key={project.id} className="project-card">
                 <div className="project-card__top">
@@ -158,79 +139,140 @@ export default function Projects() {
                   <h3 className="project-card__title">{project.title}</h3>
                 </div>
 
-                <div className="project-card__grid">
-                  <div className="project-card__details">
+                {hasScreenshots ? (
+                  <div className="project-card__grid">
+                    <div className="project-card__details">
+                      <div className="prose">
+                        {project.paragraphs.map((paragraph, pIndex) => (
+                          <p key={pIndex}>{paragraph}</p>
+                        ))}
+                      </div>
+
+                      <div className="project-card__block">
+                        <h4 className="project-card__subtitle">
+                          Fonctionnalités principales
+                        </h4>
+                        <ul className="feature-list">
+                          {project.features.map((feature) => (
+                            <li key={feature} className="feature-list__item">
+                              <CheckCircle2
+                                size={17}
+                                className="feature-list__icon"
+                                aria-hidden="true"
+                              />
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {hasTech && (
+                        <div className="project-card__block">
+                          <h4 className="project-card__subtitle">
+                            Technologies utilisées
+                          </h4>
+                          <ul className="tag-list">
+                            {project.technologies.map((tech) => (
+                              <li key={tech} className="tag">
+                                {tech}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="project-card__footer">
+                        {hasGithub ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn--secondary"
+                          >
+                            <Github size={18} aria-hidden="true" />
+                            <span>Voir le dépôt GitHub</span>
+                            <ExternalLink size={15} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <div className="github-slot" aria-label="Lien GitHub à renseigner">
+                            <Github size={18} aria-hidden="true" />
+                            <span>Lien du dépôt GitHub (à renseigner ultérieurement)</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="project-card__visual">
+                      <ProjectScreenshotArea
+                        project={project}
+                        onOpenLightbox={setLightboxImage}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="project-card__grid project-card__grid--text-only">
                     <div className="prose">
                       {project.paragraphs.map((paragraph, pIndex) => (
                         <p key={pIndex}>{paragraph}</p>
                       ))}
                     </div>
 
-                    <div className="project-card__block">
-                      <h4 className="project-card__subtitle">
-                        Fonctionnalités principales
-                      </h4>
-                      <ul className="feature-list">
-                        {project.features.map((feature) => (
-                          <li key={feature} className="feature-list__item">
-                            <CheckCircle2
-                              size={17}
-                              className="feature-list__icon"
-                              aria-hidden="true"
-                            />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="project-card__block">
-                      <h4 className="project-card__subtitle">
-                        Technologies utilisées
-                      </h4>
-                      {hasTech ? (
-                        <ul className="tag-list">
-                          {project.technologies.map((tech) => (
-                            <li key={tech} className="tag">
-                              {tech}
+                    <div className="project-card__side">
+                      <div className="project-card__block">
+                        <h4 className="project-card__subtitle">
+                          Fonctionnalités principales
+                        </h4>
+                        <ul className="feature-list">
+                          {project.features.map((feature) => (
+                            <li key={feature} className="feature-list__item">
+                              <CheckCircle2
+                                size={17}
+                                className="feature-list__icon"
+                                aria-hidden="true"
+                              />
+                              <span>{feature}</span>
                             </li>
                           ))}
                         </ul>
-                      ) : (
-                        <p className="slot-note">
-                          Stack technique à compléter dans <code>src/data/portfolioData.js</code>.
-                        </p>
-                      )}
-                    </div>
+                      </div>
 
-                    <div className="project-card__footer">
-                      {hasGithub ? (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--secondary"
-                        >
-                          <Github size={18} aria-hidden="true" />
-                          <span>Voir le dépôt GitHub</span>
-                          <ExternalLink size={15} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <div className="github-slot" aria-label="Lien GitHub à renseigner">
-                          <Github size={18} aria-hidden="true" />
-                          <span>Lien du dépôt GitHub (à renseigner ultérieurement)</span>
+                      {hasTech && (
+                        <div className="project-card__block">
+                          <h4 className="project-card__subtitle">
+                            Technologies utilisées
+                          </h4>
+                          <ul className="tag-list">
+                            {project.technologies.map((tech) => (
+                              <li key={tech} className="tag">
+                                {tech}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       )}
+
+                      <div className="project-card__footer">
+                        {hasGithub ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn--secondary"
+                          >
+                            <Github size={18} aria-hidden="true" />
+                            <span>Voir le dépôt GitHub</span>
+                            <ExternalLink size={15} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <div className="github-slot" aria-label="Lien GitHub à renseigner">
+                            <Github size={18} aria-hidden="true" />
+                            <span>Lien du dépôt GitHub (à renseigner ultérieurement)</span>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
-
-                  <div className="project-card__visual">
-                    <ProjectScreenshotArea
-                      project={project}
-                      onOpenLightbox={setLightboxImage}
-                    />
-                  </div>
-                </div>
+                )}
               </article>
             );
           })}

@@ -1154,6 +1154,16 @@ code {
   align-items: start;
 }
 
+.project-card__grid--text-only {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.project-card__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
 .project-card__details {
   display: flex;
   flex-direction: column;
